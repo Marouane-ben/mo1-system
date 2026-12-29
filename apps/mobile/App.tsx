@@ -4,7 +4,7 @@ import * as DocumentPicker from "expo-document-picker";
 import * as FileSystem from "expo-file-system/legacy";
 import * as Sharing from "expo-sharing";
 import { DEFAULT_CONFIG, diffConfig, parseImport, type SystemConfig } from "./src/core/system-control";
-import { applyConfig, completeDailyQuest, exportBackup, getBossChallengeStats, getChangeHistory, getConfig, getLifeProgress, getQuestDashboardStats, getStreakStats, getYouTubeStudioWorkspace, importBackup, initializeDatabase, listTemplates, saveLifeProgress, saveTemplate, saveYouTubeStudioWorkspace, undoDailyQuest, undoLastChange, type YouTubeStudioWorkspace } from "./src/db/database";
+import { applyConfig, completeDailyQuest, exportBackup, getBossChallengeStats, getChangeHistory, getConfig, getDigitalProductWorkspace, getLifeProgress, getQuestDashboardStats, getStreakStats, getYouTubeStudioWorkspace, importBackup, initializeDatabase, listTemplates, saveDigitalProductWorkspace, saveLifeProgress, saveTemplate, saveYouTubeStudioWorkspace, undoDailyQuest, undoLastChange, type DigitalProductWorkspace, type YouTubeStudioWorkspace } from "./src/db/database";
 
 const C = { bg:"#070B14", panel:"#101A2B", panel2:"#15243A", line:"#29415F", cyan:"#61E6FF", gold:"#F3C969", text:"#F2F6FF", muted:"#91A4C2", green:"#64E3AE", red:"#FF8296" };
 type HistoryRow = { id:string; created_at:string; title:string };
