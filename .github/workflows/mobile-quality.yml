@@ -1,7 +1,7 @@
 name: MO1 mobile quality gate
 on:
   push:
-    branches: [main, "feat/**"]
+    branches: [main, "feat/**", "chore/**"]
   pull_request:
     branches: [main]
 jobs:
@@ -19,3 +19,7 @@ jobs:
           cache-dependency-path: apps/mobile/package.json
       - run: npm install
       - run: npm run typecheck
+      - name: Export iOS bundle
+        run: npx expo export --platform ios
+      - name: Export Android bundle
+        run: npx expo export --platform android
