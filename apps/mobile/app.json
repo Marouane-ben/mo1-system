@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "MO1 SYSTEM",
+    "slug": "mo1-system",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.marouane.mo1system"
+    },
+    "android": {
+      "package": "com.marouane.mo1system",
+      "edgeToEdgeEnabled": true
+    },
+    "plugins": [
+      "expo-sqlite"
+    ],
+    "extra": {
+      "playerLabel": "PLAYER: MAROUANE"
+    }
+  }
+}
