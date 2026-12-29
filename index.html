@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080b16">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="MO1 SYSTEM">
+  <meta name="description" content="نظام شخصي للمهام والتطور والانضباط">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <title>MO1 SYSTEM</title>
+  <style>
+    :root{--bg:#080b16;--panel:#11182a;--panel2:#151f35;--line:#263552;--text:#edf3ff;--muted:#91a1bd;--cyan:#55d9ff;--violet:#a78bfa;--gold:#f6c85f;--green:#55d69e;--red:#ff7185}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at 50% -20%,#182a4c 0%,var(--bg) 55%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh;padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+    button,input{font:inherit} button{cursor:pointer}
+    .wrap{max-width:760px;margin:auto;padding:18px 15px 30px}
+    header{display:flex;align-items:center;justify-content:space-between;margin:8px 0 18px}
+    .brand{font-weight:900;letter-spacing:2px;color:var(--cyan);font-size:20px;text-shadow:0 0 18px #55d9ff55}
+    .sys{font-size:10px;color:var(--green);border:1px solid #55d69e66;border-radius:20px;padding:6px 10px;letter-spacing:1px}
+    .hero{background:linear-gradient(135deg,#172746,#11182a 65%);border:1px solid #3c5a83;border-radius:22px;padding:18px;box-shadow:0 15px 40px #0005;position:relative;overflow:hidden}
+    .hero:after{content:"";position:absolute;width:170px;height:170px;border:1px solid #55d9ff33;border-radius:50%;left:-75px;top:-75px;box-shadow:0 0 0 18px #55d9ff09,0 0 0 38px #55d9ff06}
+    .eyebrow{color:var(--cyan);font-size:11px;letter-spacing:2px;font-weight:800}
+    .player{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:10px 0 14px}
+    h1{font-size:25px;margin:3px 0 5px}.rank{color:var(--gold);font-weight:800;font-size:12px}
+    .level{font-size:42px;font-weight:900;line-height:1;color:white;text-shadow:0 0 22px #55d9ff77}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:15px}
+    .stat{background:#080f20aa;border:1px solid #334866;border-radius:13px;padding:10px;text-align:center}
+    .stat b{display:block;font-size:18px}.stat small{font-size:10px;color:var(--muted)}
+    .bar{height:9px;background:#080e1b;border-radius:10px;overflow:hidden;border:1px solid #33445f;margin-top:8px}
+    .fill{height:100%;background:linear-gradient(90deg,var(--violet),var(--cyan));width:0%;transition:width .3s}
+    .xp-row{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:7px}
+    .section-head{display:flex;align-items:center;justify-content:space-between;margin:23px 2px 11px}
+    h2{font-size:16px;margin:0}.hint{font-size:11px;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+    .mini{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:13px}
+    .mini span{display:block;color:var(--muted);font-size:11px}.mini strong{font-size:20px;display:block;margin-top:5px}
+    .card{background:linear-gradient(145deg,var(--panel),#0d1424);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:9px}
+    .quest{display:flex;gap:11px;align-items:flex-start}
+    .check{width:24px;height:24px;flex:0 0 24px;border:1px solid #526786;border-radius:8px;background:#0b1221;color:#06101a;display:grid;place-items:center;margin-top:1px}
+    .check.done{background:var(--green);border-color:var(--green)}
+    .qbody{flex:1}.qtitle{font-size:13px;font-weight:700;line-height:1.5}.qmeta{font-size:10px;color:var(--muted);margin-top:4px}
+    .reward{color:var(--gold);font-size:11px;white-space:nowrap;font-weight:800}
+    .done-text{color:#7e91aa;text-decoration:line-through}
+    .tabs{position:fixed;bottom:0;left:0;right:0;background:#090e1bed;backdrop-filter:blur(18px);border-top:1px solid #293956;padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:10}
+    .tabbar{display:grid;grid-template-columns:repeat(5,1fr);max-width:760px;width:100%;gap:4px}
+    .tab{border:0;background:transparent;color:var(--muted);font-size:10px;padding:7px 2px;border-radius:11px}
+    .tab .ico{display:block;font-size:18px;margin-bottom:3px}.tab.active{color:var(--cyan);background:#1b2c46}
+    .page{display:none}.page.active{display:block}
+    .primary{background:linear-gradient(90deg,#5b8cff,#55d9ff);border:0;color:#06101b;font-weight:900;border-radius:12px;padding:12px 15px;width:100%;margin-top:10px}
+    .secondary{background:#1b2941;color:var(--text);border:1px solid #3b5274;border-radius:11px;padding:9px 12px}
+    .field{width:100%;background:#080f1e;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px;margin:7px 0}
+    .row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
+    .muted{color:var(--muted);font-size:12px;line-height:1.7}
+    .exercise{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #25334c;font-size:13px}.exercise:last-child{border:0}
+    .tag{font-size:10px;color:var(--cyan);border:1px solid #55d9ff55;border-radius:20px;padding:4px 8px}
+    .empty{text-align:center;color:var(--muted);padding:20px;font-size:12px}
+    .notice{border-right:3px solid var(--gold);padding:9px 12px;background:#2a2415;border-radius:8px;color:#e9d8a6;font-size:11px;line-height:1.6;margin-top:12px}
+    .toast{position:fixed;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#19334b;border:1px solid var(--cyan);padding:10px 16px;border-radius:12px;z-index:20;font-size:12px;display:none;white-space:nowrap}
+    @media(min-width:600px){.grid{grid-template-columns:repeat(4,1fr)}}
+  </style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+<div class="wrap">
+  <header><div class="brand">MO1 <span style="color:white">SYSTEM</span></div><div class="sys">● SYSTEM ONLINE</div></header>
+
+  <main id="dashboard" class="page active">
+    <section class="hero">
+      <div class="eyebrow">PLAYER STATUS / 001</div>
+      <div class="player">
+        <div><h1>مرحباً أيها اللاعب</h1><div class="rank" id="rank">RANK E · AWAKENED</div></div>
+        <div style="text-align:left"><div class="level" id="level">01</div><small style="color:var(--muted)">LEVEL</small></div>
+      </div>
+      <div class="bar"><div class="fill" id="xpbar"></div></div>
+      <div class="xp-row"><span id="xptext">0 / 100 XP</span><span id="goldtext">0 G</span></div>
+      <div class="stats">
+        <div class="stat"><b id="streak">0</b><small>STREAK 🔥</small></div>
+        <div class="stat"><b id="donecount">0</b><small>QUESTS DONE</small></div>
+        <div class="stat"><b id="totalxp">0</b><small>TOTAL XP</small></div>
+      </div>
+    </section>
+    <div class="section-head"><h2>PLAYER ATTRIBUTES</h2><span class="hint">تتطور مع إنجازك</span></div>
+    <div class="grid" id="attributes"></div>
+    <div class="section-head"><h2>DAILY QUESTS</h2><span class="hint" id="todaylabel"></span></div>
+    <div id="daily-list"></div>
+    <div class="section-head"><h2>MAIN QUEST</h2><span class="tag">90 DAYS</span></div>
+    <div class="card"><div class="qtitle">بناء مصدر دخل إضافي عبر إطلاق منتج رقمي</div><p class="muted">الهدف: إنشاء حزمة قوالب Canva لأصحاب المتاجر والمشاريع الصغيرة، اختبارها مع السوق، ثم تحسينها وإطلاقها.</p><div class="bar"><div class="fill" id="mainbar"></div></div><div class="xp-row"><span id="mainprogress">0 مهام رئيسية مكتملة</span><span>300–500$ / شهر · هدف مرحلي</span></div></div>
+  </main>
+
+  <main id="quests" class="page">
+    <div class="section-head"><h2>QUEST BOARD</h2><span class="tag">YOUR MISSIONS</span></div>
+    <p class="muted">أكمل المهمة بنفسك ثم اضغط علامة الإنجاز. تُضاف نقاط الخبرة والذهب مرة واحدة فقط.</p>
+    <div class="section-head"><h2>مهام الأسبوع الأول</h2><span class="hint">29 ديسمبر – 4 يناير</span></div>
+    <div id="weekly-list"></div>
+    <div class="section-head"><h2>المهام اليومية الثابتة</h2><span class="hint">تتجدد يومياً</span></div>
+    <div id="daily-list-2"></div>
+  </main>
+
+  <main id="workout" class="page">
+    <div class="section-head"><h2>TRAINING ROOM</h2><span class="tag">HOME WORKOUT</span></div>
+    <p class="muted">3 حصص أسبوعياً دون معدات. خفّف التمرين إذا كان يوم العمل مرهقاً، وتوقف عند ألم حاد أو غير معتاد.</p>
+    <div class="card"><div class="row"><h2>SESSION A</h2><span class="tag">15–20 MIN</span></div>
+      <div class="exercise"><span>Squats</span><b>2 × 12</b></div><div class="exercise"><span>Push-ups (على الركبتين عند الحاجة)</span><b>2 × 8</b></div><div class="exercise"><span>Glute Bridge</span><b>2 × 12</b></div><div class="exercise"><span>Plank</span><b>2 × 20 ثانية</b></div>
+      <button class="primary" onclick="completeWorkout('A')">إكمال الحصة A · +10 XP</button></div>
+    <div class="card"><div class="row"><h2>SESSION B</h2><span class="tag">15–20 MIN</span></div>
+      <div class="exercise"><span>Reverse Lunges</span><b>2 × 8 لكل رجل</b></div><div class="exercise"><span>Wall Push-ups</span><b>2 × 12</b></div><div class="exercise"><span>Bird Dog</span><b>2 × 10</b></div><div class="exercise"><span>Dead Bug</span><b>2 × 10</b></div>
+      <button class="primary" onclick="completeWorkout('B')">إكمال الحصة B · +10 XP</button></div>
+    <div class="card"><h2>الجدول المقترح</h2><p class="muted">الثلاثاء A · الأربعاء راحة · الخميس B · الجمعة حركة خفيفة · السبت A · الأحد راحة · الاثنين مشي/إطالة.</p></div>
+  </main>
+
+  <main id="wealth" class="page">
+    <div class="section-head"><h2>WEALTH PROTOCOL</h2><span class="tag">BUSINESS</span></div>
+    <div class="grid"><div class="mini"><span>الهدف الشهري</span><strong>300–500$</strong></div><div class="mini"><span>الذهب المكتسب</span><strong id="goldwealth">0 G</strong></div></div>
+    <div class="section-head"><h2>مشروعك الحالي</h2></div>
+    <div class="card"><h2>Canva Template Pack</h2><p class="muted">حزمة قوالب عربية/فرنسية لأصحاب المتاجر الصغيرة: منشورات عروض، قصص Instagram، إبراز المنتجات، وقوالب أسعار.</p><div class="notice">ابدأ بحزمة صغيرة قابلة للاختبار. لا تصرف على الإعلانات قبل التأكد من اهتمام العملاء واستعدادهم للدفع.</div></div>
+    <div class="section-head"><h2>تسجيل أول عملية بيع</h2></div>
+    <div class="card"><label class="muted">قيمة المبيعات (بالدولار)</label><input class="field" id="sale" type="number" min="0" step="0.01" placeholder="مثال: 9.99"><button class="primary" onclick="addSale()">تسجيل البيع</button><div class="muted" id="salesummary">إجمالي المبيعات المسجلة: 0$</div></div>
+  </main>
+
+  <main id="stats" class="page">
+    <div class="section-head"><h2>HUNTER RECORD</h2><span class="tag">STATISTICS</span></div>
+    <div class="grid">
+      <div class="mini"><span>إجمالي XP</span><strong id="s-xp">0</strong></div><div class="mini"><span>المستوى</span><strong id="s-level">1</strong></div>
+      <div class="mini"><span>المهام المكتملة</span><strong id="s-done">0</strong></div><div class="mini"><span>أيام الاستمرارية</span><strong id="s-streak">0</strong></div>
+      <div class="mini"><span>الذهب</span><strong id="s-gold">0 G</strong></div><div class="mini"><span>المبيعات</span><strong id="s-sales">0$</strong></div>
+    </div>
+    <div class="section-head"><h2>سجل الإنجازات</h2></div><div class="card" id="history"><div class="empty">لا توجد إنجازات بعد. ابدأ بمهمة صغيرة اليوم.</div></div>
+    <button class="secondary" style="width:100%;margin-top:8px" onclick="exportData()">تصدير نسخة احتياطية من تقدمي</button>
+    <button class="secondary" style="width:100%;margin-top:8px;color:#ff9baa" onclick="resetData()">إعادة ضبط النظام</button>
+    <p class="muted">بياناتك محفوظة محلياً في هذا المتصفح على جهازك. احفظ نسخة احتياطية عند الحاجة، خصوصاً قبل تغيير الجهاز أو مسح بيانات Safari.</p>
+  </main>
+</div>
+<nav class="tabs"><div class="tabbar">
+  <button class="tab active" data-page="dashboard"><span class="ico">◈</span>الرئيسية</button>
+  <button class="tab" data-page="quests"><span class="ico">⚔</span>المهام</button>
+  <button class="tab" data-page="workout"><span class="ico">✦</span>التدريب</button>
+  <button class="tab" data-page="wealth"><span class="ico">◆</span>الثروة</button>
+  <button class="tab" data-page="stats"><span class="ico">▤</span>السجل</button>
+</div></nav>
+<script>
+const dailyTasks=[
+ {id:'priorities',name:'ترتيب أولويات اليوم',xp:5,g:1},
+ {id:'skill',name:'20 دقيقة تطوير مهارة',xp:5,g:1},
+ {id:'project',name:'20 دقيقة عمل على المشروع',xp:10,g:2},
+ {id:'review',name:'مراجعة اليوم لمدة 5 دقائق',xp:5,g:1}
+];
+const weeklyTasks=[
+ {id:'w1',day:'اليوم 1 · Awakening',name:'ترتيب مساحة العمل وكتابة 3 أهداف، ثم البحث عن 5 متاجر مغربية على Instagram وملاحظة مشاكل عرض المنتجات',xp:25,g:5},
+ {id:'w2',day:'اليوم 2 · Business Discovery',name:'دراسة 5 حسابات إضافية، وتحديد 3 مشاكل تصميم، واختيار نوع القوالب، مع 15 دقيقة تمارين',xp:30,g:5},
+ {id:'w3',day:'اليوم 3 · Skill Development',name:'مراجعة Canva وتصميم قالبين، مع 10 دقائق تعلم',xp:30,g:5},
+ {id:'w4',day:'اليوم 4 · Recovery & Discipline',name:'15 دقيقة مشي أو حركة، ترتيب الملفات والأفكار، ومراجعة التقدم',xp:20,g:5},
+ {id:'w5',day:'اليوم 5 · Product Creation',name:'تصميم 3 قوالب جديدة، جمعها في حزمة، اختيار اسم، و15 دقيقة تمارين',xp:35,g:5},
+ {id:'w6',day:'اليوم 6 · Market Validation',name:'إعداد صورة للمنتج وتحديد سعر أولي وعرض الفكرة على 3 أصحاب مشاريع',xp:35,g:5},
+ {id:'w7',day:'اليوم 7 · Weekly Boss',name:'إنهاء نسخة أولية وتجهيز عرض وكتابة ما تعلمته ومراجعة الإحصائيات',xp:50,g:10}
+];
+const today=()=>new Date().toISOString().slice(0,10);
+const fresh=()=>({xp:0,gold:0,streak:0,lastDone:null,done:{},history:[],sales:0,workouts:{},attributes:{strength:10,intelligence:10,discipline:10,wealth:10,focus:10}});
+let state;
+try{state=JSON.parse(localStorage.getItem('mo1-save'))||fresh()}catch(e){state=fresh()}
+function save(){localStorage.setItem('mo1-save',JSON.stringify(state));render()}
+function level(){return Math.floor(state.xp/100)+1}
+function addXP(xp,gold,label){
+ const d=today();
+ if(state.lastDone!==d){state.streak=state.lastDone===new Date(Date.now()-86400000).toISOString().slice(0,10)?state.streak+1:1;state.lastDone=d}
+ state.xp+=xp;state.gold+=gold;state.history.unshift({label,xp,date:d});state.history=state.history.slice(0,30);
+ if(label.includes('تمرين'))state.attributes.strength++;
+ else if(label.includes('المشروع')||label.includes('قالب')||label.includes('بيع'))state.attributes.wealth++;
+ else if(label.includes('مهارة')||label.includes('Canva'))state.attributes.intelligence++;
+ else state.attributes.discipline++;
+ save();toast('تم تسجيل الإنجاز · +'+xp+' XP');
+}
+function complete(id,xp,g,label){if(state.done[id])return;state.done[id]=true;addXP(xp,g,label)}
+function taskHTML(t,kind){const done=!!state.done[t.id];return `<div class="card quest"><button class="check ${done?'done':''}" onclick="complete('${t.id}',${t.xp},${t.g},'${t.name.replace(/'/g,"")}')">${done?'✓':''}</button><div class="qbody"><div class="qtitle ${done?'done-text':''}">${t.name}</div><div class="qmeta">${kind}</div></div><div class="reward">+${t.xp} XP<br>+${t.g} G</div></div>`}
+function render(){
+ document.getElementById('level').textContent=String(level()).padStart(2,'0');
+ document.getElementById('xpbar').style.width=(state.xp%100)+'%';
+ document.getElementById('xptext').textContent=(state.xp%100)+' / 100 XP · TOTAL '+state.xp;
+ document.getElementById('goldtext').textContent=state.gold+' G';
+ document.getElementById('goldwealth').textContent=state.gold+' G';
+ document.getElementById('streak').textContent=state.streak;
+ document.getElementById('donecount').textContent=Object.values(state.done).filter(Boolean).length;
+ document.getElementById('totalxp').textContent=state.xp;
+ document.getElementById('rank').textContent=level()<5?'RANK E · AWAKENED':level()<10?'RANK D · RISING HUNTER':level()<20?'RANK C · HUNTER':'RANK B · ELITE HUNTER';
+ document.getElementById('todaylabel').textContent=new Date().toLocaleDateString('ar-MA',{weekday:'long',day:'numeric',month:'long'});
+ document.getElementById('daily-list').innerHTML=dailyTasks.map(t=>taskHTML({...t,id:'d-'+today()+'-'+t.id},'DAILY · يتجدد كل يوم')).join('');
+ document.getElementById('daily-list-2').innerHTML=dailyTasks.map(t=>taskHTML({...t,id:'d-'+today()+'-'+t.id},'DAILY QUEST')).join('');
+ document.getElementById('weekly-list').innerHTML=weeklyTasks.map(t=>taskHTML(t,t.day)).join('');
+ document.getElementById('attributes').innerHTML=Object.entries({strength:'القوة',intelligence:'الذكاء',discipline:'الانضباط',wealth:'الثروة',focus:'التركيز'}).map(([k,v])=>`<div class="mini"><span>${v}</span><strong>${state.attributes[k]||10}</strong></div>`).join('');
+ const mains=weeklyTasks.filter(t=>state.done[t.id]).length;document.getElementById('mainbar').style.width=(mains/7*100)+'%';document.getElementById('mainprogress').textContent=mains+' / 7 مهام رئيسية مكتملة';
+ document.getElementById('s-xp').textContent=state.xp;document.getElementById('s-level').textContent=level();document.getElementById('s-done').textContent=Object.values(state.done).filter(Boolean).length;document.getElementById('s-streak').textContent=state.streak;document.getElementById('s-gold').textContent=state.gold+' G';document.getElementById('s-sales').textContent=state.sales.toFixed(2)+'$';document.getElementById('salesummary').textContent='إجمالي المبيعات المسجلة: '+state.sales.toFixed(2)+'$';
+ document.getElementById('history').innerHTML=state.history.length?state.history.map(h=>`<div class="exercise"><span>${h.label}<br><small class="muted">${h.date}</small></span><b style="color:var(--cyan)">+${h.xp} XP</b></div>`).join(''):'<div class="empty">لا توجد إنجازات بعد. ابدأ بمهمة صغيرة اليوم.</div>';
+}
+function completeWorkout(type){const key=today()+'-'+type;if(state.workouts[key]){toast('سجلت هذه الحصة اليوم بالفعل');return}state.workouts[key]=true;addXP(10,2,'تمرين منزلي · Session '+type)}
+function addSale(){const v=Number(document.getElementById('sale').value);if(!v||v<=0){toast('أدخل قيمة صحيحة');return}state.sales+=v;document.getElementById('sale').value='';addXP(10,5,'تسجيل عملية بيع')}
+function toast(s){const el=document.getElementById('toast');el.textContent=s;el.style.display='block';setTimeout(()=>el.style.display='none',2200)}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(b.dataset.page).classList.add('active');window.scrollTo(0,0)}));
+function exportData(){const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='MO1-SYSTEM-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function resetData(){if(confirm('هل تريد حذف كل تقدمك وإعادة النظام إلى البداية؟')){state=fresh();save();toast('تمت إعادة ضبط النظام')}}
+render();
+if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+</script>
+</body>
+</html>
