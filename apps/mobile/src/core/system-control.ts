@@ -17,7 +17,7 @@ export const DEFAULT_CONFIG:SystemConfig={
  {id:"digital-product-studio",title:"DIGITAL PRODUCT STUDIO · المنتجات الرقمية",enabled:true,order:8},
  {id:"ecommerce-empire",title:"E-COMMERCE EMPIRE · التجارة الإلكترونية",enabled:true,order:9},
  {id:"inner-core",title:"INNER CORE · بناء الشخصية والوعي الذاتي",enabled:true,order:10},
- {id:"no-fap",title:"NO FAP · ضبط العادات والطاقة",enabled:true,order:11},
+ {id:"no-fap",title:"NO FP · إدارة العادات والطاقة",enabled:true,order:11},
  {id:"body-recovery",title:"VITALITY · الطاقة والتعافي",enabled:true,order:12},
  {id:"social-growth",title:"SOCIAL SKILLS · التواصل والعلاقات",enabled:true,order:13},
  {id:"wealth-engine",title:"WEALTH ENGINE · المال والتجارة",enabled:true,order:14},
