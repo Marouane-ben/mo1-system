@@ -5,17 +5,17 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
-    "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.marouane.mo1system"
     },
     "android": {
-      "package": "com.marouane.mo1system",
-      "edgeToEdgeEnabled": true
+      "package": "com.marouane.mo1system"
     },
     "plugins": [
-      "expo-sqlite"
+      "expo-sqlite",
+      "expo-sharing",
+      "expo-status-bar"
     ],
     "extra": {
       "playerLabel": "PLAYER: MAROUANE"

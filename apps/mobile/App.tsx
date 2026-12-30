@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { Alert, SafeAreaView, ScrollView, StatusBar, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { Alert, SafeAreaView, ScrollView, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { StatusBar } from "expo-status-bar";
 import * as DocumentPicker from "expo-document-picker";
 import * as FileSystem from "expo-file-system/legacy";
 import * as Sharing from "expo-sharing";
@@ -99,7 +100,7 @@ export default function App() {
  const skillTree=[{id:"discipline",name:"DISCIPLINE",detail:"الانضباط اليومي",progress:Math.min(5,questStats.totalCompletions),target:5},{id:"creator",name:"CREATOR",detail:"صناعة المحتوى",progress:Math.min(3,(lifeDone["ai-youtube-studio"]||[]).length),target:3},{id:"digital",name:"DIGITAL BUILDER",detail:"بناء المنتجات الرقمية",progress:Math.min(3,(lifeDone["digital-product-studio"]||[]).length),target:3},{id:"commerce",name:"COMMERCE",detail:"مهارات التجارة",progress:Math.min(3,(lifeDone["ecommerce-empire"]||[]).length),target:3},{id:"vitality",name:"VITALITY",detail:"الطاقة والتعافي",progress:Math.min(3,(lifeDone["body-recovery"]||[]).length),target:3},{id:"focus",name:"FOCUS",detail:"التركيز العميق",progress:Math.min(3,(lifeDone["focus-system"]||[]).length),target:3}];
  const achievements=[{id:"first-quest",name:"FIRST CLEAR",detail:"أكمل أول مهمة يومية",unlocked:questStats.totalCompletions>=1},{id:"ten-quests",name:"CONSISTENCY I",detail:"أكمل 10 مهام يومية",unlocked:questStats.totalCompletions>=10},{id:"fifty-quests",name:"CONSISTENCY II",detail:"أكمل 50 مهمة يومية",unlocked:questStats.totalCompletions>=50},{id:"life-five",name:"LIFE BUILDER",detail:"أكمل 5 مهام من وحدات الحياة",unlocked:completedLifeTasks>=5},{id:"youtube-three",name:"STORY FORGER",detail:"أكمل 3 مهام في AI YouTube Studio",unlocked:(lifeDone["ai-youtube-studio"]||[]).length>=3},{id:"digital-three",name:"PRODUCT MAKER",detail:"أكمل 3 مهام في Digital Product Studio",unlocked:(lifeDone["digital-product-studio"]||[]).length>=3},{id:"commerce-three",name:"MARKET MIND",detail:"أكمل 3 مهام في E-Commerce Empire",unlocked:(lifeDone["ecommerce-empire"]||[]).length>=3}];
  const nextIncomeAction=incomeProjectIds.filter(id=>config.sections.find(s=>s.id===id)?.enabled).map(id=>{const module=LIFE_MODULES[id];const next=module.items.find(item=>!(lifeDone[id]||[]).includes(item.id));return next?{id,title:config.sections.find(s=>s.id===id)?.title??module.heading,task:next.label,done:(lifeDone[id]||[]).length,total:module.items.length}:null;}).find(Boolean);
- return <SafeAreaView style={{flex:1,backgroundColor:C.bg}}><StatusBar barStyle="light-content" backgroundColor={C.bg}/>
+ return <SafeAreaView style={{flex:1,backgroundColor:C.bg}}><StatusBar style="light"/>
  <ScrollView contentContainerStyle={{padding:17,paddingBottom:45,gap:13}}>
   <View style={{flexDirection:"row",justifyContent:"space-between",alignItems:"center"}}><Text style={{color:C.cyan,fontSize:19,fontWeight:"900",letterSpacing:2}}>MO1 SYSTEM</Text><Text style={{color:C.green,fontSize:10}}>● SYSTEM ONLINE</Text></View>
   <View style={{backgroundColor:"#132640",borderColor:"#355B82",borderWidth:1,borderRadius:23,padding:20,gap:9}}>
